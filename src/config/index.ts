@@ -1,7 +1,14 @@
 import dotenv from 'dotenv';
 
-function loadEnv(){
+type ServerConfig = {
+    PORT: number,
+
+}
+
+export function loadEnv(){
     dotenv.config()
 }
 
-export default loadEnv
+export const serverConfig: ServerConfig = {
+    PORT : Number(process.env.PORT) || 3001,
+}
